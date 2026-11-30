@@ -7,3 +7,10 @@
 - Testy składni i powtórzenie testów Node w CI: skonfigurowane, wynik niezweryfikowany.
 - Chrome + YouTube + ReMCP end-to-end: NOT_RUN. Nie potwierdzono instalacji, dostępności obu filmów, kompletności panelu, schowka ani komentarzy.
 - Następny etap: runtime zgodnie z AGENTS.md; poprawki selektorów na podstawie dowodów.
+
+## Próba runtime — 2026-11-30
+- INSTALL: PASS_SCOPED — ReMCP native UI snapshot Chrome potwierdza przycisk `YouTube Reader — kopiuj i pobierz TXT`.
+- ReMCP device online, CDP readiness `unavailable`, `candidate_pages: 0`.
+- Native UI fallback potwierdził obecność rozszerzenia, lecz nie uruchomiono eksportu: aktywna karta należy do równoległego GP-020, nie przejmowano fokusu.
+- HsOKwUwL1bE i nYch_TIkq6w: NOT_RUN (CDP unavailable), nie jest to dowód błędu ekstrakcji.
+- Następny krok: autoryzowany dostęp CDP do Chrome z zainstalowanym rozszerzeniem albo uzgodniony test native UI.
