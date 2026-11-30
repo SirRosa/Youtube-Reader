@@ -117,7 +117,7 @@
       status('Odczyt tytułu i opisu…');const meta=await metadata(v);
       status('Odczyt transkrypcji…');const t=await transcript(v);
       let c={status:'not_requested',requested:0,items:[]};
-      if(withComments){status('Odczyt komentarzy…');c=await comments(v,limit);}
+      if(withComments){status('Odczyt komentarzy…');try{c=await comments(v,limit);}catch(e){assertVideo(v);c={status:'unavailable',requested:limit,items:[],warning:'Błąd komentarzy: '+e.message};}}
       assertVideo(v);if(g!==generation)throw Error('Nawigacja w trakcie eksportu.');
       result={...meta,schemaVersion:1,exportedAt:new Date().toISOString(),transcript:t,comments:c};
       const txt=format(result);ui('#ast-yt-text').value=txt;ui('#ast-yt-json').value=JSON.stringify(result,null,2);ui('#ast-yt-details').hidden=false;
