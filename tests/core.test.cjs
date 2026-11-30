@@ -1,0 +1,21 @@
+const C=require('../extension/core.js');
+const assert=require('node:assert/strict');
+const test=require('node:test');
+(function testCore(C,check){
+ const fixture=(time,caption)=>({querySelector:s=>({textContent:s.includes('Timestamp')?time:caption})});
+ const a=C.row(fixture('0:02','Cześć świat')),b=C.row(fixture('1:02:03','Second'));
+ check('classic/modern selector declarations',C.rowSelector.includes('ytd-transcript-segment-renderer')&&C.rowSelector.includes('transcript-segment-view-model'));
+ check('row with Polish characters',a.time==='0:02'&&a.text==='Cześć świat');
+ check('hour timestamp',b.time==='1:02:03');
+ check('malformed row rejected',C.row(fixture('oops','text'))===null);
+ check('empty row rejected',C.row(fixture('0:01',''))===null);
+ check('sorted deduplication',JSON.stringify(C.mergeRows([b,a,a,null]))===JSON.stringify([a,b]));
+ const d={videoId:'abc',title:'A/B: C',channel:'Test',url:'https://www.youtube.com/watch?v=abc',exportedAt:'test',description:'Opis',descriptionSource:'page',transcript:{status:'ok',segments:[a,b]},comments:{status:'not_requested',items:[],requested:0}};
+ check('metadata and transcript in TXT',C.format(d).includes('Opis')&&C.format(d).includes('[0:02] Cześć świat'));
+ check('optional comments excluded',!C.format(d).includes('=== KOMENTARZE'));
+ d.comments={status:'partial',items:[{author:'U',text:'Test comment'}],requested:20};
+ check('comment sample and status',C.format(d).includes('Test comment')&&C.format(d).includes('partial | 1/20'));
+ check('safe filename',C.filename(d,'txt')==='YT_abc_A_B_ C.txt');
+ d.transcript={status:'unavailable',segments:[],warning:'Missing'};
+ check('no fabricated transcript',C.format(d).includes('Missing')&&!C.format(d).includes('[0:02]'));
+})(C,(name,ok)=>test(name,()=>assert.ok(ok)));

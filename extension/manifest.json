@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Reader",
+  "version": "0.1.0",
+  "description": "Transkrypcja, opis i opcjonalne komentarze YouTube dla GPT.",
+  "permissions": [
+    "clipboardWrite"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "YouTube Reader — kopiuj i pobierz TXT"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "core.js",
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
