@@ -14,3 +14,9 @@
 - Native UI fallback potwierdził obecność rozszerzenia, lecz nie uruchomiono eksportu: aktywna karta należy do równoległego GP-020, nie przejmowano fokusu.
 - HsOKwUwL1bE i nYch_TIkq6w: NOT_RUN (CDP unavailable), nie jest to dowód błędu ekstrakcji.
 - Następny krok: autoryzowany dostęp CDP do Chrome z zainstalowanym rozszerzeniem albo uzgodniony test native UI.
+
+## CDP pilot — 2026-11-30
+- Main Chrome without remote debugging; separate temporary headless Chrome from another project untouched.
+- Dedicated headless Chrome 158 with fresh profile and explicit loopback port 9237: local endpoint, ReMCP browser_tabs and browser_evaluate PASS_SCOPED.
+- Test instance stopped after checking listener ownership; port released. No focus or main browser changes.
+- Extension installation in dedicated profile and both YouTube E2E tests remain NOT_RUN. Next step: one-time profile setup or Chrome for Testing. See CDP.md.
