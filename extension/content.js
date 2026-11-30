@@ -82,7 +82,9 @@
         }
         stagnant=entries.size===prev?stagnant+1:0;prev=entries.size;
         if(entries.size>=limit)break;
-        const last=threads().at(-1);if(last)last.scrollIntoView({block:'end',behavior:'instant'});else scrollBy(0,Math.min(innerHeight*.7,650));
+        const continuation=$('#comments #contents > ytd-continuation-item-renderer').filter(visible).at(-1);
+        if(continuation){continuation.scrollIntoView({block:'center',behavior:'instant'});await sleep(2500);}
+        else {const last=threads().at(-1);if(last)last.scrollIntoView({block:'end',behavior:'instant'});else scrollBy(0,Math.min(innerHeight*.7,650));}
       }
     }finally{if(id()===v)scrollTo(x,y);}
     const items=[...entries.values()].slice(0,limit);
