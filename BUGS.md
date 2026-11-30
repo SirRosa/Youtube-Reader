@@ -20,3 +20,5 @@ Referencje: https://developer.chrome.com/docs/extensions/reference/manifest/cont
 - B-012: PowerShell file execution blocked by existing policy. Do not bypass; use normal Node.js launcher `scripts/reader-browser.cjs`, which uses read-only native listener inspection and CDP Browser.close. Start/stop verified.
 - B-013: Native comment pagination stalled at 20/50; scrolling visible top-level continuation triggered additional page (20 -> 40 on nYch_TIkq6w). Initial patch accidentally generated single-element selector due to JS replacement-string dollar escaping. Corrected to explicit Array.from(document.querySelectorAll(...)) in b554eb54; verified committed postimage. Optional comment exceptions no longer invalidate transcript. Retest pending.
 - B-014: Native track label empty for both films. Transcript matched native panel count; cannot claim ASR provenance. No invented captions.
+
+- B-013 RETEST PASS_SCOPED: both target videos returned 50 distinct comments, 60 native threads loaded, ready state; whole JSON read and parsed. Larger limits and other videos not verified.
